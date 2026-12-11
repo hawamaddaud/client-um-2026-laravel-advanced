@@ -22,7 +22,7 @@ class BookingChanged implements ShouldBroadcast
      */
     public function broadcastOn(): array
     {
-        return [new PrivateChannel('tenant.'.$this->booking->tenant->uuid)];
+        return [new PrivateChannel('tenant.' . $this->booking->tenant->uuid)];
     }
 
     public function broadcastAs(): string

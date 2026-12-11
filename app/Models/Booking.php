@@ -47,7 +47,7 @@ class Booking extends Model
     protected static function booted(): void
     {
         // After the commit: a dashboard opened before it would put the old numbers back in the cache.
-        $forget = fn (Booking $booking) => DB::afterCommit(fn () => Cache::forget(static::dashboardCacheKey($booking->tenant_id)));
+        $forget = fn(Booking $booking) => DB::afterCommit(fn() => Cache::forget(static::dashboardCacheKey($booking->tenant_id)));
 
         static::saved($forget);
         static::deleted($forget);
@@ -55,12 +55,19 @@ class Booking extends Model
 
     public static function dashboardCacheKey(int $tenantId): string
     {
-        return "dashboard:{$tenantId}:".now()->startOfWeek()->toDateString();
+        return "dashboard:{$tenantId}:" . now()->startOfWeek()->toDateString();
     }
 
     protected $fillable = [
-        'tenant_id', 'facility_id', 'user_id', 'starts_at', 'ends_at',
-        'purpose', 'attendees', 'status', 'approved_by',
+        'tenant_id',
+        'facility_id',
+        'user_id',
+        'starts_at',
+        'ends_at',
+        'purpose',
+        'attendees',
+        'status',
+        'approved_by',
     ];
 
     protected function casts(): array
