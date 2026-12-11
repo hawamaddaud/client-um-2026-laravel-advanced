@@ -17,12 +17,12 @@ class WaitlistSlotGiven extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'A slot you waited for is yours: ' . $this->booking->facility->name);
+        return new Envelope(subject: 'A slot you waited for is yours: '.$this->booking->facility->name);
     }
 
     public function content(): Content
     {
-        return new Content(htmlString: '<p>' . e($this->booking->facility->name) . ' on '
-            . $this->booking->starts_at->format('l j F Y, H:i') . ' is now booked for you.</p>');
+        return new Content(htmlString: '<p>'.e($this->booking->facility->name).' on '
+            .$this->booking->starts_at->format('l j F Y, H:i').' is now booked for you.</p>');
     }
 }

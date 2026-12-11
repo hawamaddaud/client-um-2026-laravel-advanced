@@ -22,7 +22,7 @@ class WaitlistSlotGiven implements ShouldBroadcast
      */
     public function broadcastOn(): array
     {
-        return [new PrivateChannel('users.' . $this->booking->user->uuid)];
+        return [new PrivateChannel('users.'.$this->booking->user->uuid)];
     }
 
     /**
