@@ -53,7 +53,7 @@ class CreateBookingSeries
                 } catch (ValidationException $e) {
                     // The person needs to know which week failed, not only that one did.
                     throw ValidationException::withMessages([
-                        'from' => $startsAt->format('j M Y') . ': ' . collect($e->errors())->flatten()->first(),
+                        'from' => $startsAt->format('j M Y').': '.collect($e->errors())->flatten()->first(),
                     ]);
                 }
             }

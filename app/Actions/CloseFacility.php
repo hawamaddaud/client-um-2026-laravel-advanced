@@ -46,7 +46,7 @@ class CloseFacility
 
         if ($cancelled->isNotEmpty()) {
             // One job per email: a retry repeats only the one that failed, and one bad address does not stop the rest.
-            Bus::batch($cancelled->map(fn(Booking $booking) => new SendClosureNotice($booking, $reason))->all())
+            Bus::batch($cancelled->map(fn (Booking $booking) => new SendClosureNotice($booking, $reason))->all())
                 ->name("Closure of {$facility->name}")
                 ->allowFailures()
                 ->dispatch();

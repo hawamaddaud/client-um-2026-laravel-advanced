@@ -17,11 +17,11 @@ class BookingSeriesController extends Controller
             $request->until(),
         );
 
-        $status = count($bookings) . ' weekly bookings received. An admin will confirm them shortly.';
+        $status = count($bookings).' weekly bookings received. An admin will confirm them shortly.';
 
         // Say which weeks were left out and why, so nobody thinks a week was lost.
         if ($skipped) {
-            $status .= ' Skipped, public holiday: ' . collect($skipped)->map(fn(string $name, string $date) => "{$date} ({$name})")->join(', ') . '.';
+            $status .= ' Skipped, public holiday: '.collect($skipped)->map(fn (string $name, string $date) => "{$date} ({$name})")->join(', ').'.';
         }
 
         return redirect()->route('bookings.index')->with('status', $status);

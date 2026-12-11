@@ -21,7 +21,7 @@ class ReleaseNoShows extends Command
 
         // The scheduler has no logged-in user, so the command sets each faculty itself, one at a time.
         foreach (Tenant::all() as $tenant) {
-            $released += $tenant->execute(fn() => $this->release($changeStatus));
+            $released += $tenant->execute(fn () => $this->release($changeStatus));
         }
 
         $this->info("Released {$released} no-shows.");

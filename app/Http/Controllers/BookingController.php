@@ -33,7 +33,7 @@ class BookingController extends Controller
             $bookings = $createWeekly->handle($request->user(), $request->facility(), BookingData::from($request->validated()), $weeks);
 
             return redirect()->route('bookings.index')
-                ->with('status', count($bookings) . ' weekly bookings received. An admin will confirm them shortly.');
+                ->with('status', count($bookings).' weekly bookings received. An admin will confirm them shortly.');
         }
 
         $booking = $createBooking->handle($request->user(), $request->facility(), BookingData::from($request->validated()));

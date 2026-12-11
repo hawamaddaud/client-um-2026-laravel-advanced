@@ -17,7 +17,7 @@ class BookingClosed extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: $this->booking->facility->name . ' is closed: your booking was cancelled');
+        return new Envelope(subject: $this->booking->facility->name.' is closed: your booking was cancelled');
     }
 
     public function content(): Content

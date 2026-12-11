@@ -40,7 +40,7 @@ class CreateWeeklyBookings
                 } catch (ValidationException $e) {
                     // The person needs to know which week failed, not only that one did.
                     throw ValidationException::withMessages([
-                        'starts_at' => $startsAt->toDateString() . ': ' . collect($e->errors())->flatten()->first(),
+                        'starts_at' => $startsAt->toDateString().': '.collect($e->errors())->flatten()->first(),
                     ]);
                 }
             }

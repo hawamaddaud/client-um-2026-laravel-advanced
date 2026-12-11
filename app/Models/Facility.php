@@ -73,6 +73,6 @@ class Facility extends Model
 
     public function hours(): string
     {
-        return substr($this->opens_at, 0, 5) . '–' . substr($this->closes_at, 0, 5);
+        return substr($this->opens_at, 0, 5).'–'.substr($this->closes_at, 0, 5);
     }
 }
